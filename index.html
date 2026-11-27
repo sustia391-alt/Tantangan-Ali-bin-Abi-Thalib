@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Tarikh Islam 3D | Kepemimpinan Ali bin Abi Thalib RA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js untuk Efek Suara Lucu & Interaktif (Tanpa URL Eksternal) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Fredoka (Bulat ala 3D Pixar), Nunito & Amiri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                        sans: ['Nunito', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Gaya Khas 3D Pixar / Claymorphism Ceria */
+        body {
+            background: radial-gradient(circle at top left, #fef9c3 0%, #e0f2fe 45%, #fae8ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .pixar-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 3px solid #ffffff;
+            box-shadow: 
+                0 14px 28px -6px rgba(59, 130, 246, 0.15),
+                0 8px 16px -6px rgba(0, 0, 0, 0.08),
+                inset 0 -6px 12px rgba(226, 232, 240, 0.6),
+                inset 0 6px 12px rgba(255, 255, 255, 0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+
+        .pixar-card-hover:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 
+                0 20px 35px -6px rgba(59, 130, 246, 0.22),
+                inset 0 -6px 12px rgba(226, 232, 240, 0.6),
+                inset 0 6px 12px rgba(255, 255, 255, 1);
+        }
+
+        /* Tombol 3D Empuk (Squishy Button) */
+        .btn-3d {
+            border-radius: 1.25rem;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            top: 0;
+        }
+
+        .btn-3d:active {
+            top: 4px;
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+        }
+
+        .btn-3d-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            color: white;
+            box-shadow: 0 6px 0 #0369a1, 0 12px 20px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-3d-amber {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            color: #451a03;
+            box-shadow: 0 6px 0 #b45309, 0 12px 20px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-3d-emerald {
+            background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 6px 0 #047857, 0 12px 20px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-3d-pink {
+            background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+            color: white;
+            box-shadow: 0 6px 0 #be185d, 0 12px 20px rgba(219, 39, 119, 0.3);
+        }
+
+        .btn-3d-purple {
+            background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+            color: white;
+            box-shadow: 0 6px 0 #5b21b6, 0 12px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        /* Animasi Melayang & Memantul Lucu */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        @keyframes bouncePop {
+            0% { transform: scale(0.92); opacity: 0; }
+            60% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        .animate-pop {
+            animation: bouncePop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Dekorasi Gelembung Latar 3D */
+        .bubble-3d {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(2px);
+            opacity: 0.55;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 font-sans antialiased selection:bg-amber-300 selection:text-slate-900">
+
+    <!-- Elemen Dekorasi Gelembung 3D Warna-Warni -->
+    <div class="bubble-3d w-64 h-64 bg-gradient-to-tr from-amber-300 to-yellow-200 -top-12 -left-12 animate-float"></div>
+    <div class="bubble-3d w-72 h-72 bg-gradient-to-tr from-sky-300 to-cyan-200 top-1/3 -right-20 animate-float" style="animation-delay: 1.5s;"></div>
+    <div class="bubble-3d w-60 h-60 bg-gradient-to-tr from-pink-300 to-purple-200 bottom-10 left-10 animate-float" style="animation-delay: 2.5s;"></div>
+
+    <!-- Notifikasi Toast 3D (Pengganti alert) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-4 rounded-3xl shadow-2xl border-4 border-white flex items-center gap-3">
+            <span id="toast-emoji" class="text-2xl">✨</span>
+            <span id="toast-message" class="font-display text-sm sm:text-base tracking-wide">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Header & Navigasi 6 Menu Utama -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3">
+        <div class="max-w-7xl mx-auto pixar-card px-4 sm:px-6 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo & Judul MPI -->
+                <div onclick="openMenu('beranda')" class="flex items-center gap-3 cursor-pointer group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600 flex items-center justify-center text-white shadow-lg border-2 border-white group-hover:rotate-6 transition-transform">
+                        <span class="text-2xl">🕌</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold uppercase tracking-wider">Tarikh Islam • Kelas 8</span>
+                        </div>
+                        <h1 class="font-display text-base sm:text-lg font-bold text-slate-900 leading-tight">
+                            Kepemimpinan Ali bin Abi Thalib RA
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Tombol Suara & Hamburger Mobile -->
+                <div class="flex items-center gap-2 lg:order-3">
+                    <button onclick="toggleSound()" id="sound-btn" class="w-10 h-10 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-700 flex items-center justify-center border-2 border-white shadow-sm transition-transform active:scale-90" title="Efek Suara">
+                        <i id="sound-icon" class="fas fa-volume-up"></i>
+                    </button>
+                    <button onclick="toggleMobileNav()" class="lg:hidden px-3.5 py-2 rounded-2xl bg-sky-500 text-white font-display text-sm shadow-md border-2 border-white">
+                        <i class="fas fa-bars mr-1"></i> Menu
+                    </button>
+                </div>
+
+                <!-- 6 Menu Utama Desktop -->
+                <nav class="hidden lg:flex items-center gap-1.5 flex-wrap">
+                    <button onclick="openMenu('panduan')" id="btn-panduan" class="menu-pill px-3.5 py-2 rounded-2xl font-display text-sm font-semibold text-slate-700 hover:bg-sky-100 hover:text-sky-700 transition-all">
+                        🧭 Panduan
+                    </button>
+                    <button onclick="openMenu('tujuan')" id="btn-tujuan" class="menu-pill px-3.5 py-2 rounded-2xl font-display text-sm font-semibold text-slate-700 hover:bg-emerald-100 hover:text-emerald-700 transition-all">
+                        🎯 Tujuan
+                    </button>
+                    <button onclick="openMenu('materi')" id="btn-materi" class="menu-pill px-3.5 py-2 rounded-2xl font-display text-sm font-semibold text-slate-700 hover:bg-amber-100 hover:text-amber-700 transition-all">
+                        📚 Materi
+                    </button>
+                    <button onclick="openMenu('gim')" id="btn-gim" class="menu-pill px-3.5 py-2 rounded-2xl font-display text-sm font-semibold text-slate-700 hover:bg-pink-100 hover:text-pink-700 transition-all">
+                        🎮 3 Gim Seru
+                    </button>
+                    <button onclick="openMenu('kuis')" id="btn-kuis" class="menu-pill px-3.5 py-2 rounded-2xl font-display text-sm font-semibold text-slate-700 hover:bg-purple-100 hover:text-purple-700 transition-all">
+                        🏆 Kuis
+                    </button>
+                    <button onclick="openMenu('pengembang')" id="btn-pengembang" class="menu-pill px-3.5 py-2 rounded-2xl font-display text-sm font-semibold text-slate-700 hover:bg-indigo-100 hover:text-indigo-700 transition-all">
+                        👩‍🏫 Pengembang
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Menu Mobile Dropdown -->
+            <div id="mobile-nav" class="hidden lg:hidden mt-3 pt-3 border-t-2 border-slate-100 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button onclick="openMenu('panduan'); toggleMobileNav()" class="p-2.5 rounded-2xl bg-sky-50 text-sky-800 font-display text-sm text-left">🧭 1. Panduan</button>
+                <button onclick="openMenu('tujuan'); toggleMobileNav()" class="p-2.5 rounded-2xl bg-emerald-50 text-emerald-800 font-display text-sm text-left">🎯 2. Tujuan</button>
+                <button onclick="openMenu('materi'); toggleMobileNav()" class="p-2.5 rounded-2xl bg-amber-50 text-amber-800 font-display text-sm text-left">📚 3. Materi PPT</button>
+                <button onclick="openMenu('gim'); toggleMobileNav()" class="p-2.5 rounded-2xl bg-pink-50 text-pink-800 font-display text-sm text-left">🎮 4. Gim (3 Gim)</button>
+                <button onclick="openMenu('kuis'); toggleMobileNav()" class="p-2.5 rounded-2xl bg-purple-50 text-purple-800 font-display text-sm text-left">🏆 5. Kuis (5 Soal)</button>
+                <button onclick="openMenu('pengembang'); toggleMobileNav()" class="p-2.5 rounded-2xl bg-indigo-50 text-indigo-800 font-display text-sm text-left">👩‍🏫 6. Pengembang</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================================== -->
+        <!-- HALAMAN BERANDA (LOBBY 3D PIXAR INTERAKTIF)                 -->
+        <!-- ========================================================== -->
+        <section id="sec-beranda" class="page-section space-y-8 animate-pop">
+            <div class="pixar-card p-6 sm:p-10 bg-gradient-to-br from-sky-500 via-indigo-600 to-purple-700 text-white relative overflow-hidden">
+                <!-- Ilustrasi 3D SVG Dekoratif -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-amber-200 font-display text-xs sm:text-sm">
+                            <span>✨ Pondok Pesantren Daar el-Qolam 3 • Kampus Dza 'Izza</span>
+                        </div>
+                        <p class="font-arabic text-2xl sm:text-3xl text-amber-300">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold leading-tight drop-shadow-md">
+                            Tantangan Pemerintahan <span class="text-amber-300">Ali bin Abi Thalib RA</span>
+                        </h2>
+                        <p class="text-sky-100 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl">
+                            Selamat datang santriwan dan santriwati kelas 8! Mari menjelajahi sejarah kepemimpinan Khalifah Ali bin Abi Thalib RA dengan cara yang seru, penuh warna, dan interaktif!
+                        </p>
+                        <div class="pt-3 flex flex-wrap gap-3">
+                            <button onclick="openMenu('materi')" class="btn-3d btn-3d-amber px-6 py-3.5 text-base flex items-center gap-2">
+                                <span>📚 Mulai Belajar Materi</span>
+                            </button>
+                            <button onclick="openMenu('gim')" class="btn-3d btn-3d-pink px-6 py-3.5 text-base flex items-center gap-2">
+                                <span>🎮 Mainkan 3 Gim Seru</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Karakter / Ilustrasi 3D Bergaya Pixar (Inline SVG) -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 animate-float">
+                            <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-2xl">
+                                <defs>
+                                    <radialGradient id="domeGrad" cx="35%" cy="30%" r="70%">
+                                        <stop offset="0%" stop-color="#fde047"/>
+                                        <stop offset="55%" stop-color="#f59e0b"/>
+                                        <stop offset="100%" stop-color="#b45309"/>
+                                    </radialGradient>
+                                    <radialGradient id="wallGrad" cx="30%" cy="30%" r="75%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="70%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#93c5fd"/>
+                                    </radialGradient>
+                                    <radialGradient id="minaretGrad" cx="30%" cy="30%" r="75%">
+                                        <stop offset="0%" stop-color="#6ee7b7"/>
+                                        <stop offset="65%" stop-color="#10b981"/>
+                                        <stop offset="100%" stop-color="#047857"/>
+                                    </radialGradient>
+                                </defs>
+                                <!-- Awan 3D Empuk -->
+                                <circle cx="65" cy="70" r="22" fill="#ffffff" opacity="0.9"/>
+                                <circle cx="88" cy="65" r="28" fill="#ffffff" opacity="0.95"/>
+                                <circle cx="112" cy="72" r="20" fill="#ffffff" opacity="0.9"/>
+                                
+                                <!-- Dasar Bukit 3D -->
+                                <ellipse cx="150" cy="255" rx="125" ry="26" fill="#34d399"/>
+                                <ellipse cx="150" cy="250" rx="115" ry="20" fill="#6ee7b7"/>
+
+                                <!-- Menara Kiri & Kanan -->
+                                <rect x="48" y="115" width="26" height="130" rx="13" fill="url(#minaretGrad)"/>
+                                <path d="M44 118 Q61 82 78 118 Z" fill="url(#domeGrad)"/>
+                                <circle cx="61" cy="86" r="5" fill="#fef08a"/>
+
+                                <rect x="226" y="115" width="26" height="130" rx="13" fill="url(#minaretGrad)"/>
+                                <path d="M222 118 Q239 82 256 118 Z" fill="url(#domeGrad)"/>
+                                <circle cx="239" cy="86" r="5" fill="#fef08a"/>
+
+                                <!-- Kubah Utama 3D -->
+                                <path d="M85 155 C85 80, 215 80, 215 155 Z" fill="url(#domeGrad)"/>
+                                <!-- Bulan Sabit Emas -->
+                                <circle cx="150" cy="68" r="14" fill="#fef08a"/>
+                                <circle cx="155" cy="65" r="11" fill="#4f46e5"/>
+
+                                <!-- Bangunan Utama Masjid 3D -->
+                                <rect x="78" y="150" width="144" height="98" rx="24" fill="url(#wallGrad)"/>
+                                <!-- Pintu Lengkungan Islami -->
+                                <path d="M126 248 L126 196 C126 172, 174 172, 174 196 L174 248 Z" fill="#0284c7"/>
+                                <path d="M133 248 L133 200 C133 182, 167 182, 167 200 L167 248 Z" fill="#38bdf8"/>
+                                <!-- Jendela Kiri Kanan -->
+                                <rect x="94" y="180" width="20" height="32" rx="10" fill="#f59e0b"/>
+                                <rect x="186" y="180" width="20" height="32" rx="10" fill="#f59e0b"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid 6 Menu Portal Cepat -->
+            <div>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span>🚀 Pilih Menu Petualangan Belajarmu</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div onclick="openMenu('panduan')" class="pixar-card pixar-card-hover p-6 cursor-pointer flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-sky-400 to-blue-600 text-white flex items-center justify-center text-3xl shadow-md flex-shrink-0">🧭</div>
+                        <div>
+                            <span class="text-xs font-extrabold text-sky-600 uppercase">Menu 01</span>
+                            <h4 class="font-display text-lg font-bold text-slate-900">Panduan Penggunaan</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Petunjuk ringkas menjelajahi MPI.</p>
+                        </div>
+                    </div>
+
+                    <div onclick="openMenu('tujuan')" class="pixar-card pixar-card-hover p-6 cursor-pointer flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center text-3xl shadow-md flex-shrink-0">🎯</div>
+                        <div>
+                            <span class="text-xs font-extrabold text-emerald-600 uppercase">Menu 02</span>
+                            <h4 class="font-display text-lg font-bold text-slate-900">Tujuan Pembelajaran</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Target kompetensi & hikmah sejarah.</p>
+                        </div>
+                    </div>
+
+                    <div onclick="openMenu('materi')" class="pixar-card pixar-card-hover p-6 cursor-pointer flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center text-3xl shadow-md flex-shrink-0">📚</div>
+                        <div>
+                            <span class="text-xs font-extrabold text-amber-600 uppercase">Menu 03</span>
+                            <h4 class="font-display text-lg font-bold text-slate-900">Materi Pembelajaran</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Akar konflik, Perang Jamal & Shiffin.</p>
+                        </div>
+                    </div>
+
+                    <div onclick="openMenu('gim')" class="pixar-card pixar-card-hover p-6 cursor-pointer flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-pink-400 to-rose-600 text-white flex items-center justify-center text-3xl shadow-md flex-shrink-0">🎮</div>
+                        <div>
+                            <span class="text-xs font-extrabold text-pink-600 uppercase">Menu 04</span>
+                            <h4 class="font-display text-lg font-bold text-slate-900">3 Gim Edukatif Seru</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Belajar sejarah sambil bermain!</p>
+                        </div>
+                    </div>
+
+                    <div onclick="openMenu('kuis')" class="pixar-card pixar-card-hover p-6 cursor-pointer flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-purple-400 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-md flex-shrink-0">🏆</div>
+                        <div>
+                            <span class="text-xs font-extrabold text-purple-600 uppercase">Menu 05</span>
+                            <h4 class="font-display text-lg font-bold text-slate-900">Kuis Evaluasi (5 Soal)</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Uji pemahamanmu & raih skor 100!</p>
+                        </div>
+                    </div>
+
+                    <div onclick="openMenu('pengembang')" class="pixar-card pixar-card-hover p-6 cursor-pointer flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-indigo-400 to-blue-700 text-white flex items-center justify-center text-3xl shadow-md flex-shrink-0">👩‍🏫</div>
+                        <div>
+                            <span class="text-xs font-extrabold text-indigo-600 uppercase">Menu 06</span>
+                            <h4 class="font-display text-lg font-bold text-slate-900">Profil Pengembang</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Ustadzah Sustia Ningsih • SMP 2 DQ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENU 1: PANDUAN PENGGUNAAN (RINGKAS)                       -->
+        <!-- ========================================================== -->
+        <section id="sec-panduan" class="page-section hidden space-y-6 animate-pop">
+            <div class="pixar-card p-6 sm:p-10">
+                <div class="flex items-center justify-between flex-wrap gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🧭</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-sky-600">Menu 01</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Panduan Penggunaan MPI</h2>
+                        </div>
+                    </div>
+                    <button onclick="openMenu('tujuan')" class="btn-3d btn-3d-emerald px-5 py-2.5 text-sm">Lanjut ke Tujuan 🎯</button>
+                </div>
+
+                <!-- 4 Langkah Ringkas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="bg-sky-50 rounded-3xl p-5 border-2 border-sky-200 text-center space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500 text-white font-display text-xl font-bold flex items-center justify-center shadow">1</div>
+                        <h3 class="font-display font-bold text-slate-900">Pahami Tujuan</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Buka menu <strong>Tujuan</strong> agar tahu target belajar hari ini.</p>
+                    </div>
+
+                    <div class="bg-amber-50 rounded-3xl p-5 border-2 border-amber-200 text-center space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500 text-white font-display text-xl font-bold flex items-center justify-center shadow">2</div>
+                        <h3 class="font-display font-bold text-slate-900">Pelajari Materi</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Klik tiap tab pada menu <strong>Materi</strong> dan buat Mind Map kelompok.</p>
+                    </div>
+
+                    <div class="bg-pink-50 rounded-3xl p-5 border-2 border-pink-200 text-center space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-pink-500 text-white font-display text-xl font-bold flex items-center justify-center shadow">3</div>
+                        <h3 class="font-display font-bold text-slate-900">Mainkan 3 Gim</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Asah ingatanmu lewat <strong>3 Gim Interaktif</strong> yang seru.</p>
+                    </div>
+
+                    <div class="bg-purple-50 rounded-3xl p-5 border-2 border-purple-200 text-center space-y-2">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-purple-500 text-white font-display text-xl font-bold flex items-center justify-center shadow">4</div>
+                        <h3 class="font-display font-bold text-slate-900">Kerjakan Kuis</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">Jawab <strong>5 soal kuis</strong> di akhir untuk melihat nilai belajarmu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENU 2: TUJUAN PEMBELAJARAN                                -->
+        <!-- ========================================================== -->
+        <section id="sec-tujuan" class="page-section hidden space-y-6 animate-pop">
+            <div class="pixar-card p-6 sm:p-10">
+                <div class="flex items-center justify-between flex-wrap gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🎯</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-emerald-600">Menu 02</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Tujuan Pembelajaran</h2>
+                        </div>
+                    </div>
+                    <button onclick="openMenu('materi')" class="btn-3d btn-3d-amber px-5 py-2.5 text-sm">Buka Materi 📚</button>
+                </div>
+
+                <!-- Kartu Utama Tujuan Pembelajaran Sesuai Permintaan Guru -->
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl border-4 border-white mb-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-6">
+                        <div class="w-20 h-20 rounded-3xl bg-white/20 backdrop-blur-md flex items-center justify-center text-5xl flex-shrink-0 animate-float">
+                            🌟
+                        </div>
+                        <div class="space-y-2 text-center sm:text-left">
+                            <span class="px-3 py-1 rounded-full bg-amber-300 text-slate-900 font-display text-xs font-bold uppercase">Capaian Utama Santri Kelas 8</span>
+                            <h3 class="font-display text-xl sm:text-2xl md:text-3xl font-bold leading-snug">
+                                "Santri mampu memahami konflik yang ada dalam kepemimpinan Ali bin Abi Thalib dan mengambil hikmah dari kejadian tersebut."
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rincian Indikator Pemahaman -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-emerald-50/80 rounded-3xl p-5 border-2 border-emerald-200 space-y-2">
+                        <span class="text-2xl">🔍</span>
+                        <h4 class="font-display font-bold text-slate-900">1. Mengidentifikasi Akar Konflik</h4>
+                        <p class="text-xs sm:text-sm text-slate-600">Menjelaskan latar belakang ketegangan pasca wafatnya Khalifah Utsman bin Affan RA dan penolakan baiat oleh Muawiyah.</p>
+                    </div>
+                    <div class="bg-sky-50/80 rounded-3xl p-5 border-2 border-sky-200 space-y-2">
+                        <span class="text-2xl">⚔️</span>
+                        <h4 class="font-display font-bold text-slate-900">2. Membedakan Peristiwa Besar</h4>
+                        <p class="text-xs sm:text-sm text-slate-600">Menganalisis jalannya Perang Jamal (36 H) dan Perang Shiffin serta Tahkim (37 H) beserta dampaknya bagi umat Islam.</p>
+                    </div>
+                    <div class="bg-amber-50/80 rounded-3xl p-5 border-2 border-amber-200 space-y-2">
+                        <span class="text-2xl">💡</span>
+                        <h4 class="font-display font-bold text-slate-900">3. Memetik Hikmah (Ibrah)</h4>
+                        <p class="text-xs sm:text-sm text-slate-600">Meneladani sikap bijaksana, tabayyun (klarifikasi berita), serta menjaga persatuan (ukhuwah Islamiyah) dalam kehidupan sehari-hari.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENU 3: MATERI PEMBELAJARAN (DARI FILE PPT)                -->
+        <!-- ========================================================== -->
+        <section id="sec-materi" class="page-section hidden space-y-6 animate-pop">
+            <div class="pixar-card p-6 sm:p-8">
+                <div class="flex items-center justify-between flex-wrap gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">📚</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-amber-600">Menu 03 • Materi Inti PPT</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Tantangan Pemerintahan Ali bin Abi Thalib RA</h2>
+                        </div>
+                    </div>
+                    <button onclick="openMenu('gim')" class="btn-3d btn-3d-pink px-5 py-2.5 text-sm">Mainkan Gim 🎮</button>
+                </div>
+
+                <!-- Sub-Tab Navigasi Materi Sesuai Slide PPT -->
+                <div class="flex flex-wrap gap-2 mb-6 bg-slate-100/80 p-2 rounded-3xl">
+                    <button onclick="switchMateriTab('pendahuluan')" id="mtab-pendahuluan" class="materi-sub-btn px-4 py-2.5 rounded-2xl font-display text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow">
+                        1. Pendahuluan & Akar Konflik
+                    </button>
+                    <button onclick="switchMateriTab('jamal')" id="mtab-jamal" class="materi-sub-btn px-4 py-2.5 rounded-2xl font-display text-xs sm:text-sm font-bold text-slate-600 hover:bg-white">
+                        2. Perang Jamal (36 H)
+                    </button>
+                    <button onclick="switchMateriTab('shiffin')" id="mtab-shiffin" class="materi-sub-btn px-4 py-2.5 rounded-2xl font-display text-xs sm:text-sm font-bold text-slate-600 hover:bg-white">
+                        3. Perang Shiffin (37 H)
+                    </button>
+                    <button onclick="switchMateriTab('diskusi')" id="mtab-diskusi" class="materi-sub-btn px-4 py-2.5 rounded-2xl font-display text-xs sm:text-sm font-bold text-slate-600 hover:bg-white">
+                        4. Diskusi Kelompok & Mind Map
+                    </button>
+                </div>
+
+                <!-- SUB-MATERI 1: PENDAHULUAN & AKAR KONFLIK (Slide 3 & 4 PPT) -->
+                <div id="msub-pendahuluan" class="materi-sub-content space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-sky-50 rounded-3xl p-6 border-2 border-sky-200 space-y-3">
+                            <span class="px-3 py-1 rounded-full bg-sky-500 text-white font-display text-xs">Slide 3 • Pendahuluan</span>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Situasi Pasca Wafatnya Utsman bin Affan RA</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Terbunuhnya Khalifah <strong>Utsman bin Affan RA</strong> oleh orang-orang yang dikenal sebagai pemberontak di kediamannya membuat banyak umat Islam berduka. Banyak sekali kebaikan yang dirasakan pada masa kepemimpinan Utsman. Namun, ada juga kelompok yang kecewa atas kebijakan Utsman mengenai pengangkatan pejabat yang sebagian besar berasal dari kalangan keluarganya.
+                            </p>
+                        </div>
+
+                        <div class="bg-amber-50 rounded-3xl p-6 border-2 border-amber-200 space-y-3">
+                            <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-950 font-display text-xs">Slide 4 • Akar Konflik</span>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Konflik Ali bin Abi Thalib & Muawiyah bin Abi Sufyan</h3>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-600 font-bold">🔸</span>
+                                    <span><strong>Perselisihan Hak Khalifah:</strong> Perbedaan pendapat tentang siapa yang berhak menjadi khalifah setelah pembunuhan Utsman bin Affan.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-amber-600 font-bold">🔸</span>
+                                    <span><strong>Penolakan Baiat Muawiyah:</strong> Pembunuhan Utsman menjadi titik awal ketegangan; Muawiyah menolak membaiat dan mengakui legitimasi Ali sebagai khalifah sebelum pembunuh Utsman diusut.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 2: PERANG JAMAL (Slide 5 PPT) -->
+                <div id="msub-jamal" class="materi-sub-content hidden space-y-6">
+                    <div class="bg-gradient-to-r from-amber-500 to-orange-500 rounded-3xl p-6 text-white shadow-md">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-white/25 text-xs font-bold uppercase">Perang Saudara Islam Pertama</span>
+                                <h3 class="font-display text-2xl font-bold mt-1">Perang Jamal (8 Desember 36 H / 656 M)</h3>
+                            </div>
+                            <span class="px-4 py-2 rounded-2xl bg-white text-orange-700 font-display text-sm font-bold">📍 Lokasi: Basrah, Irak</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-3xl p-6 border-2 border-amber-200 shadow-sm space-y-3">
+                            <h4 class="font-display text-lg font-bold text-amber-700">👥 Tokoh & Latar Belakang</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li>• <strong>Pihak yang Berhadapan:</strong> Khalifah Ali bin Abi Thalib RA melawan kubu Ummul Mukminin <strong>Aisyah RA</strong> yang dibantu oleh <strong>Thalhah bin Ubaidillah</strong> dan <strong>Zubair bin Awwam</strong>.</li>
+                                <li>• <strong>Asal Nama Jamal:</strong> Aisyah RA menunggangi unta (<em>Jamal</em>) dalam peristiwa ini.</li>
+                                <li>• <strong>Penyebab:</strong> Rasa tidak puas terhadap Khalifah Ali yang dinilai menunda pengusutan serta penegakan hukum atas pembunuhan Utsman bin Affan RA.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-emerald-50 rounded-3xl p-6 border-2 border-emerald-200 shadow-sm space-y-3">
+                            <h4 class="font-display text-lg font-bold text-emerald-800">📜 Akhir & Dampak Perang Jamal</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li>✅ Kemenangan berada di pihak <strong>Khalifah Ali bin Abi Thalib RA</strong>.</li>
+                                <li>💔 Terbunuhnya <strong>Thalhah bin Ubaidillah</strong> dan <strong>Zubair bin Awwam</strong> ketika terpisah dari barisan perang.</li>
+                                <li>👑 <strong>Aisyah RA</strong> dikembalikan ke Madinah dengan penuh hormat.</li>
+                                <li>🏛️ Pusat pemerintahan Islam dipindahkan dari <strong>Madinah ke Kufah</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 3: PERANG SHIFFIN (Slide 6 PPT) -->
+                <div id="msub-shiffin" class="materi-sub-content hidden space-y-6">
+                    <div class="bg-gradient-to-r from-rose-500 to-pink-600 rounded-3xl p-6 text-white shadow-md">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <span class="px-3 py-1 rounded-full bg-white/25 text-xs font-bold uppercase">Konflik Kufah vs Damaskus</span>
+                                <h3 class="font-display text-2xl font-bold mt-1">Perang Shiffin (26 Juli 37 H / 657 M)</h3>
+                            </div>
+                            <span class="px-4 py-2 rounded-2xl bg-white text-rose-700 font-display text-sm font-bold">📍 Shiffin, Tepi Sungai Eufrat (Suriah)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-white rounded-3xl p-6 border-2 border-rose-200 shadow-sm space-y-3">
+                            <h4 class="font-display text-lg font-bold text-rose-700">⚔️ Pihak Terlibat & Penyebab</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li>• <strong>Pihak yang Berhadapan:</strong> Khalifah <strong>Ali bin Abi Thalib RA</strong> melawan <strong>Muawiyah bin Abi Sufyan</strong>.</li>
+                                <li>• <strong>Penyebab Kemarahan:</strong> Terbunuhnya Utsman bin Affan RA di tangan pemberontak, serta kemarahan kubu Muawiyah karena para pemberontak tersebut ikut membaiat Ali sebagai khalifah.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-purple-50 rounded-3xl p-6 border-2 border-purple-200 shadow-sm space-y-3">
+                            <h4 class="font-display text-lg font-bold text-purple-800">⚖️ Akhir Perang & Dampak Besar</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li>🤝 <strong>Tidak ada kemenangan mutlak</strong>; diakhiri dengan <strong>Arbitrase (Tahkim)</strong> atau perundingan damai.</li>
+                                <li>🏛️ Munculnya <strong>dualisme kepemimpinan</strong>: Khalifah Ali di <strong>Kufah</strong> dan Muawiyah di <strong>Damaskus</strong>.</li>
+                                <li>🔀 Terpecahnya umat Islam menjadi <strong>3 golongan</strong>: <strong>Suni</strong>, <strong>Syiah</strong>, dan <strong>Khawarij</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-MATERI 4: DISKUSI KELOMPOK & MIND MAP (Slide 7 PPT) -->
+                <div id="msub-diskusi" class="materi-sub-content hidden space-y-5">
+                    <div class="bg-indigo-50 rounded-3xl p-5 border-2 border-indigo-200">
+                        <h4 class="font-display text-lg font-bold text-indigo-900">🧠 Tugas Kelompok: Buat Mind Map & Presentasikan!</h4>
+                        <p class="text-xs sm:text-sm text-indigo-800 mt-1">Isi poin diskusi kelompokmu di bawah ini untuk membuat Peta Konsep otomatis siap presentasi.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-5 space-y-3 bg-slate-50 p-4 rounded-3xl border-2 border-slate-200">
+                            <input type="text" id="mm-group" placeholder="Nama Kelompok (Misal: Kelompok Al-Farabi)" class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 text-sm outline-none focus:border-indigo-500">
+                            <input type="text" id="mm-point1" value="Akar Konflik: Wafatnya Utsman RA & penolakan baiat Muawiyah" class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 text-sm outline-none focus:border-indigo-500">
+                            <input type="text" id="mm-point2" value="Perang Jamal (36 H): Ali vs Aisyah, Thalhah & Zubair di Basrah" class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 text-sm outline-none focus:border-indigo-500">
+                            <input type="text" id="mm-point3" value="Perang Shiffin (37 H): Tahkim & umat terpecah (Suni, Syiah, Khawarij)" class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 text-sm outline-none focus:border-indigo-500">
+                            <input type="text" id="mm-point4" value="Hikmah: Tabayyun & menjaga ukhuwah Islamiyah" class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 text-sm outline-none focus:border-indigo-500">
+                            <button onclick="renderMindMap()" class="btn-3d btn-3d-purple w-full py-3 text-sm">✨ Tampilkan Mind Map</button>
+                        </div>
+
+                        <div class="lg:col-span-7 bg-gradient-to-br from-indigo-600 to-purple-700 rounded-3xl p-6 text-white flex flex-col justify-center space-y-4">
+                            <div class="text-center">
+                                <span id="out-group" class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Kelompok Kelas 8</span>
+                                <div class="mt-2 inline-block px-5 py-2.5 rounded-2xl bg-amber-300 text-slate-950 font-display font-bold shadow-lg">
+                                    Tantangan Khalifah Ali bin Abi Thalib RA
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <div id="out-p1" class="bg-white/15 p-3.5 rounded-2xl border border-white/25">Akar Konflik: Wafatnya Utsman RA & penolakan baiat Muawiyah</div>
+                                <div id="out-p2" class="bg-white/15 p-3.5 rounded-2xl border border-white/25">Perang Jamal (36 H): Ali vs Aisyah, Thalhah & Zubair di Basrah</div>
+                                <div id="out-p3" class="bg-white/15 p-3.5 rounded-2xl border border-white/25">Perang Shiffin (37 H): Tahkim & umat terpecah (Suni, Syiah, Khawarij)</div>
+                                <div id="out-p4" class="bg-white/15 p-3.5 rounded-2xl border border-white/25">Hikmah: Tabayyun & menjaga ukhuwah Islamiyah</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENU 4: 3 GIM EDUKATIF INTERAKTIF                          -->
+        <!-- ========================================================== -->
+        <section id="sec-gim" class="page-section hidden space-y-6 animate-pop">
+            <div class="pixar-card p-6 sm:p-8">
+                <div class="flex items-center justify-between flex-wrap gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🎮</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-pink-600">Menu 04 • Belajar Sambil Bermain</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Arena 3 Gim Sejarah Islam</h2>
+                        </div>
+                    </div>
+                    <div class="px-4 py-2 rounded-2xl bg-amber-100 border-2 border-amber-300 font-display text-sm font-bold text-amber-900">
+                        ⭐ Total Poin Gim: <span id="total-game-points">0</span>
+                    </div>
+                </div>
+
+                <!-- Pilihan 3 Gim -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                    <button onclick="selectGame(1)" id="gtab-1" class="game-tab-btn p-4 rounded-3xl border-3 border-pink-400 bg-pink-500 text-white font-display text-left shadow-md transition-all">
+                        <span class="text-2xl block mb-1">🧩 Gim 1</span>
+                        <span class="font-bold text-base block">Cocokkan Kartu Fakta</span>
+                        <span class="text-xs opacity-90">Pasangkan istilah & artinya!</span>
+                    </button>
+
+                    <button onclick="selectGame(2)" id="gtab-2" class="game-tab-btn p-4 rounded-3xl border-3 border-slate-200 bg-white text-slate-700 hover:bg-sky-50 font-display text-left transition-all">
+                        <span class="text-2xl block mb-1">⏳ Gim 2</span>
+                        <span class="font-bold text-base block">Detektif Kronologi</span>
+                        <span class="text-xs text-slate-500">Urutkan waktu peristiwa sejarah!</span>
+                    </button>
+
+                    <button onclick="selectGame(3)" id="gtab-3" class="game-tab-btn p-4 rounded-3xl border-3 border-slate-200 bg-white text-slate-700 hover:bg-emerald-50 font-display text-left transition-all">
+                        <span class="text-2xl block mb-1">🎯 Gim 3</span>
+                        <span class="font-bold text-base block">Tebak Kubu Perang</span>
+                        <span class="text-xs text-slate-500">Perang Jamal atau Shiffin?</span>
+                    </button>
+                </div>
+
+                <!-- AREA GIM 1: COCOKKAN KARTU FAKTA -->
+                <div id="game-area-1" class="game-area bg-pink-50/70 rounded-3xl p-6 border-2 border-pink-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-pink-900">🧩 Gim 1: Cocokkan Kartu Fakta Sejarah</h3>
+                            <p class="text-xs sm:text-sm text-pink-800">Klik 1 kartu di kolom kiri (Istilah), lalu klik pasangannya di kolom kanan (Penjelasan)!</p>
+                        </div>
+                        <button onclick="initGame1()" class="btn-3d btn-3d-pink px-4 py-2 text-xs">🔄 Acak Ulang</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="g1-board"></div>
+                </div>
+
+                <!-- AREA GIM 2: DETEKTIF KRONOLOGI -->
+                <div id="game-area-2" class="game-area hidden bg-sky-50/70 rounded-3xl p-6 border-2 border-sky-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-sky-900">⏳ Gim 2: Detektif Kronologi Sejarah</h3>
+                            <p class="text-xs sm:text-sm text-sky-800">Klik peristiwa di bawah ini secara berurutan dari kejadian yang <strong>PALING AWAL (1)</strong> hingga <strong>PALING AKHIR (4)</strong>!</p>
+                        </div>
+                        <button onclick="initGame2()" class="btn-3d btn-3d-blue px-4 py-2 text-xs">🔄 Ulangi Urutan</button>
+                    </div>
+                    <div id="g2-slots" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-white/80 p-4 rounded-2xl border-2 border-dashed border-sky-300 min-h-[90px]"></div>
+                    <div id="g2-choices" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- AREA GIM 3: PILAH FAKTA PERANG JAMAL VS SHIFFIN -->
+                <div id="game-area-3" class="game-area hidden bg-emerald-50/70 rounded-3xl p-6 border-2 border-emerald-200 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-emerald-900">🎯 Gim 3: Pilah Fakta Perang Jamal vs Perang Shiffin</h3>
+                            <p class="text-xs sm:text-sm text-emerald-800">Tentukan apakah kartu fakta yang muncul termasuk peristiwa <strong>Perang Jamal</strong> atau <strong>Perang Shiffin</strong>!</p>
+                        </div>
+                        <button onclick="initGame3()" class="btn-3d btn-3d-emerald px-4 py-2 text-xs">🔄 Mulai Ulang</button>
+                    </div>
+
+                    <div id="g3-card-box" class="max-w-xl mx-auto bg-white rounded-3xl p-6 border-4 border-emerald-300 shadow-lg text-center space-y-4">
+                        <span id="g3-progress" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-display text-xs font-bold">Kartu 1 dari 6</span>
+                        <h4 id="g3-statement" class="font-display text-lg sm:text-xl font-bold text-slate-900 min-h-[60px] flex items-center justify-center">
+                            Terjadi di Basrah, Irak pada 8 Desember 36 H / 656 M.
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <button onclick="answerGame3('jamal')" class="btn-3d btn-3d-amber py-3.5 text-sm sm:text-base">🐪 Perang Jamal</button>
+                            <button onclick="answerGame3('shiffin')" class="btn-3d btn-3d-pink py-3.5 text-sm sm:text-base">⚔️ Perang Shiffin</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENU 5: KUIS INTERAKTIF (5 SOAL PILIHAN GANDA, 4 OPSI)     -->
+        <!-- ========================================================== -->
+        <section id="sec-kuis" class="page-section hidden space-y-6 animate-pop">
+            <div class="pixar-card p-6 sm:p-10 max-w-4xl mx-auto">
+                <div class="flex items-center justify-between flex-wrap gap-4 border-b-2 border-slate-100 pb-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-4xl">🏆</span>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase text-purple-600">Menu 05 • Evaluasi Akhir</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Kuis Tarikh Islam (5 Soal)</h2>
+                        </div>
+                    </div>
+                    <span class="px-4 py-1.5 rounded-full bg-purple-100 text-purple-800 font-display text-xs font-bold">4 Pilihan Jawaban (A, B, C, D)</span>
+                </div>
+
+                <!-- Input Nama Santri -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 bg-purple-50/70 p-4 rounded-3xl border-2 border-purple-200">
+                    <div>
+                        <label class="block text-xs font-extrabold text-purple-900 mb-1">Nama Santri</label>
+                        <input type="text" id="quiz-nama" placeholder="Tulis namamu di sini..." class="w-full px-4 py-2.5 rounded-2xl border-2 border-purple-200 text-sm outline-none focus:border-purple-500 bg-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-purple-900 mb-1">Kelas (SMP 2 Daar el-Qolam)</label>
+                        <input type="text" id="quiz-kelas" placeholder="Contoh: 8A / 8B" class="w-full px-4 py-2.5 rounded-2xl border-2 border-purple-200 text-sm outline-none focus:border-purple-500 bg-white">
+                    </div>
+                </div>
+
+                <!-- Daftar 5 Pertanyaan -->
+                <div id="quiz-list" class="space-y-6"></div>
+
+                <!-- Tombol Aksi Kuis -->
+                <div class="mt-8 pt-6 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                    <button onclick="resetQuiz()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-display text-sm font-bold">
+                        🔄 Reset Jawaban
+                    </button>
+                    <button onclick="gradeQuiz()" class="btn-3d btn-3d-purple px-8 py-3.5 text-base">
+                        🌟 Kirim & Lihat Nilai!
+                    </button>
+                </div>
+
+                <!-- Kotak Hasil Skor -->
+                <div id="quiz-score-box" class="hidden mt-8 rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white border-4 border-white shadow-xl">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-amber-300 text-slate-950 font-display text-xs font-bold uppercase">Sertifikat Hasil Kuis</span>
+                            <h3 id="score-student" class="font-display text-xl sm:text-2xl font-bold mt-2">Santri Kelas 8</h3>
+                            <p id="score-msg" class="text-sm text-indigo-100 mt-1">Hebat! Terus semangat mempelajari sejarah Islam.</p>
+                        </div>
+                        <div class="bg-white/20 backdrop-blur-md px-7 py-4 rounded-3xl border-2 border-white/40 text-center">
+                            <span class="text-xs uppercase font-bold block text-amber-200">Nilai Kamu</span>
+                            <span id="score-number" class="font-display text-5xl font-bold text-amber-300">100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================== -->
+        <!-- MENU 6: PROFIL PENGEMBANG                                  -->
+        <!-- ========================================================== -->
+        <section id="sec-pengembang" class="page-section hidden space-y-6 animate-pop">
+            <div class="pixar-card p-6 sm:p-10 max-w-3xl mx-auto text-center space-y-6">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 font-display text-xs font-bold uppercase">
+                    Menu 06 • Profil Pengembang MPI
+                </div>
+
+                <!-- Avatar 3D Ilustratif Guru -->
+                <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-amber-300 via-pink-400 to-indigo-500 p-1.5 shadow-xl animate-float">
+                    <div class="w-full h-full rounded-full bg-white flex items-center justify-center text-5xl">
+                        👩‍🏫
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+                        Sustia Ningsih
+                    </h2>
+                    <p class="font-display text-base sm:text-lg font-semibold text-indigo-600">
+                        Guru Tarikh Islam Kelas 8
+                    </p>
+                    <p class="text-sm sm:text-base font-bold text-slate-700">
+                        SMP 2 Daar el-Qolam • Pondok Pesantren Daar el-Qolam 3 Kampus Dza 'Izza
+                    </p>
+                </div>
+
+                <div class="bg-gradient-to-r from-sky-50 via-indigo-50 to-purple-50 rounded-3xl p-6 border-2 border-indigo-100 text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
+                    "Media Pembelajaran Interaktif (MPI) ini dirancang khusus untuk membantu santriwan dan santriwati kelas 8 memahami sejarah kepemimpinan Khulafaur Rasyidin secara menyenangkan, visual, dan penuh makna."
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="openMenu('beranda')" class="btn-3d btn-3d-blue px-6 py-3 text-sm">
+                        🏠 Kembali ke Beranda Utama
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-500 font-semibold">
+        © 2026 Media Pembelajaran Interaktif Tarikh Islam Kelas 8 • SMP 2 Daar el-Qolam (PP Daar el-Qolam 3 Kampus Dza 'Izza)
+    </footer>
+
+    <!-- Script Interaktif Lengkap (Navigasi, Suara Tone.js, 3 Gim, Kuis) -->
+    <script>
+        // ==========================================
+        // 1. EFEK SUARA CERIA DENGAN TONE.JS
+        // ==========================================
+        let soundEnabled = true;
+
+        function playTone(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const synth = new Tone.Synth({
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.2 }
+                }).toDestination();
+
+                if (type === 'click') {
+                    synth.triggerAttackRelease('C5', '16n');
+                } else if (type === 'success') {
+                    synth.triggerAttackRelease('E5', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('G5', '16n'), 90);
+                    setTimeout(() => synth.triggerAttackRelease('C6', '8n'), 180);
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease('E4', '16n');
+                    setTimeout(() => synth.triggerAttackRelease('C4', '8n'), 110);
+                }
+            } catch (e) {
+                // Abaikan jika browser membatasi audio sebelum interaksi
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute text-slate-400';
+            showToast(soundEnabled ? 'Efek suara diaktifkan!' : 'Efek suara dimatikan.', soundEnabled ? '🔊' : '🔇');
+        }
+
+        // ==========================================
+        // 2. NOTIFIKASI TOAST & NAVIGASI MENU
+        // ==========================================
+        function showToast(msg, emoji = '✨') {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            document.getElementById('toast-emoji').textContent = emoji;
+            box.classList.remove('translate-y-28', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-28', 'opacity-0');
+            }, 3000);
+        }
+
+        function openMenu(menuId) {
+            playTone('click');
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById('sec-' + menuId);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.menu-pill').forEach(btn => {
+                btn.classList.remove('bg-amber-300', 'text-slate-950', 'shadow-sm');
+            });
+            const activePill = document.getElementById('btn-' + menuId);
+            if (activePill) {
+                activePill.classList.add('bg-amber-300', 'text-slate-950', 'shadow-sm');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        }
+
+        // Sub-Tab Materi
+        function switchMateriTab(subId) {
+            playTone('click');
+            document.querySelectorAll('.materi-sub-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('msub-' + subId).classList.remove('hidden');
+
+            document.querySelectorAll('.materi-sub-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-400', 'text-slate-950', 'shadow');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('mtab-' + subId);
+            activeBtn.classList.add('bg-amber-400', 'text-slate-950', 'shadow');
+            activeBtn.classList.remove('text-slate-600');
+        }
+
+        // Update Mind Map Diskusi
+        function renderMindMap() {
+            playTone('success');
+            document.getElementById('out-group').textContent = document.getElementById('mm-group').value.trim() || 'Kelompok Kelas 8';
+            document.getElementById('out-p1').textContent = document.getElementById('mm-point1').value;
+            document.getElementById('out-p2').textContent = document.getElementById('mm-point2').value;
+            document.getElementById('out-p3').textContent = document.getElementById('mm-point3').value;
+            document.getElementById('out-p4').textContent = document.getElementById('mm-point4').value;
+            showToast('Mind Map kelompok berhasil diperbarui!', '🧠');
+        }
+
+        // ==========================================
+        // 3. LOGIKA 3 GIM EDUKATIF INTERAKTIF
+        // ==========================================
+        let gamePoints = 0;
+        function addPoints(pts) {
+            gamePoints += pts;
+            document.getElementById('total-game-points').textContent = gamePoints;
+        }
+
+        function selectGame(num) {
+            playTone('click');
+            document.querySelectorAll('.game-area').forEach(el => el.classList.add('hidden'));
+            document.getElementById('game-area-' + num).classList.remove('hidden');
+
+            document.querySelectorAll('.game-tab-btn').forEach((btn, idx) => {
+                if (idx + 1 === num) {
+                    btn.className = 'game-tab-btn p-4 rounded-3xl border-3 border-pink-400 bg-pink-500 text-white font-display text-left shadow-md transition-all';
+                } else {
+                    btn.className = 'game-tab-btn p-4 rounded-3xl border-3 border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-display text-left transition-all';
+                }
+            });
+        }
+
+        // --- GIM 1: COCOKKAN KARTU FAKTA ---
+        const pairsData = [
+            { id: 1, term: "Perang Jamal", desc: "Terjadi di Basrah (36 H/656 M), Aisyah RA menunggang unta" },
+            { id: 2, term: "Perang Shiffin", desc: "Terjadi di tepi Sungai Eufrat (37 H/657 M) melawan Muawiyah" },
+            { id: 3, term: "Tahkim (Arbitrase)", desc: "Perundingan damai yang mengakhiri Perang Shiffin" },
+            { id: 4, term: "Kota Kufah", desc: "Pusat pemerintahan baru Khalifah Ali setelah pindah dari Madinah" }
+        ];
+        let selectedLeft = null;
+        let matchedCount = 0;
+
+        function initGame1() {
+            selectedLeft = null;
+            matchedCount = 0;
+            const board = document.getElementById('g1-board');
+            const leftItems = [...pairsData].sort(() => Math.random() - 0.5);
+            const rightItems = [...pairsData].sort(() => Math.random() - 0.5);
+
+            board.innerHTML = `
+                <div class="space-y-2.5" id="g1-left">
+                    ${leftItems.map(item => `
+                        <button onclick="pickLeft(${item.id}, this)" data-id="${item.id}" class="g1-lbtn w-full p-4 rounded-2xl bg-white border-2 border-pink-300 font-display font-bold text-slate-800 text-left hover:bg-pink-100 transition-all shadow-sm">
+                            📌 ${item.term}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="space-y-2.5" id="g1-right">
+                    ${rightItems.map(item => `
+                        <button onclick="pickRight(${item.id}, this)" data-id="${item.id}" class="g1-rbtn w-full p-4 rounded-2xl bg-white border-2 border-indigo-200 text-xs sm:text-sm font-semibold text-slate-700 text-left hover:bg-indigo-50 transition-all shadow-sm">
+                            💡 ${item.desc}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function pickLeft(id, btn) {
+            if (btn.disabled) return;
+            playTone('click');
+            document.querySelectorAll('.g1-lbtn').forEach(b => b.classList.remove('ring-4', 'ring-pink-400', 'bg-pink-100'));
+            btn.classList.add('ring-4', 'ring-pink-400', 'bg-pink-100');
+            selectedLeft = { id, btn };
+        }
+
+        function pickRight(id, btn) {
+            if (btn.disabled) return;
+            if (!selectedLeft) {
+                showToast('Pilih kartu istilah di sebelah kiri terlebih dahulu!', '👈');
+                return;
+            }
+            if (selectedLeft.id === id) {
+                playTone('success');
+                selectedLeft.btn.disabled = true;
+                btn.disabled = true;
+                selectedLeft.btn.className = 'w-full p-4 rounded-2xl bg-emerald-500 text-white font-display font-bold text-left opacity-90';
+                btn.className = 'w-full p-4 rounded-2xl bg-emerald-500 text-white text-xs sm:text-sm font-bold text-left opacity-90';
+                selectedLeft = null;
+                matchedCount++;
+                addPoints(10);
+                showToast('Tepat sekali! +10 Poin!', '🎉');
+                if (matchedCount === pairsData.length) {
+                    showToast('Luar biasa! Semua kartu berhasil dicocokkan!', '🏆');
+                }
+            } else {
+                playTone('error');
+                showToast('Kurang tepat, coba pasangan lainnya ya!', '😅');
+            }
+        }
+
+        // --- GIM 2: DETEKTIF KRONOLOGI ---
+        const chronoEvents = [
+            { order: 1, text: "Wafatnya Khalifah Utsman bin Affan RA & Baiat Ali RA (35 H)" },
+            { order: 2, text: "Terjadinya Perang Jamal di Basrah, Irak (8 Des 36 H)" },
+            { order: 3, text: "Pusat pemerintahan Islam dipindahkan dari Madinah ke Kufah" },
+            { order: 4, text: "Perang Shiffin di Sungai Eufrat & Peristiwa Tahkim (26 Juli 37 H)" }
+        ];
+        let userChrono = [];
+
+        function initGame2() {
+            userChrono = [];
+            renderGame2();
+        }
+
+        function renderGame2() {
+            const slots = document.getElementById('g2-slots');
+            const choices = document.getElementById('g2-choices');
+
+            if (userChrono.length === 0) {
+                slots.innerHTML = `<div class="col-span-full text-center text-xs text-sky-600 font-semibold py-4">Klik kartu peristiwa di bawah sesuai urutan waktu kejadian (1 sampai 4)...</div>`;
+            } else {
+                slots.innerHTML = userChrono.map((ev, i) => `
+                    <div class="p-3 rounded-2xl bg-emerald-500 text-white text-xs font-bold shadow">
+                        <span class="block text-amber-200 font-display">Urutan #${i + 1}</span>
+                        ${ev.text}
+                    </div>
+                `).join('');
+            }
+
+            const remaining = chronoEvents.filter(e => !userChrono.some(u => u.order === e.order)).sort(() => Math.random() - 0.5);
+            choices.innerHTML = remaining.map(ev => `
+                <button onclick="pickChrono(${ev.order})" class="p-4 rounded-2xl bg-white border-2 border-sky-300 hover:bg-sky-100 text-left text-xs sm:text-sm font-bold text-slate-800 shadow-sm transition-all">
+                    🕰️ ${ev.text}
+                </button>
+            `).join('');
+        }
+
+        function pickChrono(orderNum) {
+            const expectedOrder = userChrono.length + 1;
+            if (orderNum === expectedOrder) {
+                playTone('success');
+                const found = chronoEvents.find(e => e.order === orderNum);
+                userChrono.push(found);
+                addPoints(10);
+                renderGame2();
+                if (userChrono.length === 4) {
+                    showToast('Hebat! Kronologi sejarah tersusun sempurna! +10 Poin', '🌟');
+                } else {
+                    showToast(`Benar! Urutan ke-${expectedOrder} tepat!`, '✅');
+                }
+            } else {
+                playTone('error');
+                showToast(`Belum tepat! Cari peristiwa yang terjadi pada urutan ke-${expectedOrder}.`, '🤔');
+            }
+        }
+
+        // --- GIM 3: PILAH FAKTA JAMAL VS SHIFFIN ---
+        const game3Cards = [
+            { text: "Terjadi pada tanggal 8 Desember 36 H / 656 M di Basrah, Irak.", type: "jamal" },
+            { text: "Terjadi pada tanggal 26 Juli 37 H / 657 M di tepi Sungai Eufrat.", type: "shiffin" },
+            { text: "Ummul Mukminin Aisyah RA dibantu oleh Thalhah dan Zubair.", type: "jamal" },
+            { text: "Diakhiri dengan peristiwa Arbitrase (Tahkim) atau perundingan damai.", type: "shiffin" },
+            { text: "Memunculkan dualisme kepemimpinan di Kufah dan Damaskus.", type: "shiffin" },
+            { text: "Aisyah RA dikembalikan dengan hormat dan ibu kota pindah ke Kufah.", type: "jamal" }
+        ];
+        let g3Index = 0;
+
+        function initGame3() {
+            g3Index = 0;
+            updateGame3UI();
+        }
+
+        function updateGame3UI() {
+            const box = document.getElementById('g3-card-box');
+            if (g3Index >= game3Cards.length) {
+                box.innerHTML = `
+                    <div class="py-4 space-y-3">
+                        <span class="text-5xl block">🎊</span>
+                        <h4 class="font-display text-2xl font-bold text-emerald-700">Selesai! Semua Kartu Terpilah!</h4>
+                        <p class="text-sm text-slate-600">Kamu sudah mahir membedakan Perang Jamal dan Perang Shiffin.</p>
+                        <button onclick="initGame3()" class="btn-3d btn-3d-emerald px-6 py-2.5 text-sm">Main Lagi 🔄</button>
+                    </div>
+                `;
+                return;
+            }
+            box.innerHTML = `
+                <span id="g3-progress" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-display text-xs font-bold">Kartu ${g3Index + 1} dari ${game3Cards.length}</span>
+                <h4 id="g3-statement" class="font-display text-lg sm:text-xl font-bold text-slate-900 min-h-[60px] flex items-center justify-center">
+                    "${game3Cards[g3Index].text}"
+                </h4>
+                <div class="grid grid-cols-2 gap-4 pt-2">
+                    <button onclick="answerGame3('jamal')" class="btn-3d btn-3d-amber py-3.5 text-sm sm:text-base">🐪 Perang Jamal</button>
+                    <button onclick="answerGame3('shiffin')" class="btn-3d btn-3d-pink py-3.5 text-sm sm:text-base">⚔️ Perang Shiffin</button>
+                </div>
+            `;
+        }
+
+        function answerGame3(choice) {
+            if (choice === game3Cards[g3Index].type) {
+                playTone('success');
+                addPoints(10);
+                g3Index++;
+                showToast('Tepat! Jawabanmu benar! +10 Poin', '🎯');
+                updateGame3UI();
+            } else {
+                playTone('error');
+                showToast('Ups, kurang tepat! Coba ingat kembali materinya.', '😅');
+            }
+        }
+
+        // ==========================================
+        // 4. KUIS EVALUASI (5 SOAL, 4 OPSI JAWABAN)
+        // ==========================================
+        const quizQuestions = [
+            {
+                q: "Apa akar konflik utama antara Khalifah Ali bin Abi Thalib RA dan Muawiyah bin Abi Sufyan pada awal masa kekhalifahan Ali?",
+                options: [
+                    "Perbedaan pandangan tentang penentuan awal bulan Ramadhan",
+                    "Perselisihan hak kekhalifahan pasca pembunuhan Utsman bin Affan RA serta penolakan Muawiyah membaiat Ali",
+                    "Keinginan Muawiyah memindahkan ibu kota Islam ke Mekkah",
+                    "Persaingan jalur perdagangan antara Madinah dan Basrah"
+                ],
+                ans: 1,
+                exp: "Akar konflik adalah perselisihan siapa yang berhak menjadi khalifah setelah terbunuhnya Utsman bin Affan RA dan penolakan Muawiyah membaiat Ali."
+            },
+            {
+                q: "Perang saudara Islam pertama yang terjadi pada 8 Desember 36 H / 656 M di Basrah, Irak disebut...",
+                options: [
+                    "Perang Shiffin",
+                    "Perang Nahrawan",
+                    "Perang Jamal",
+                    "Perang Tabuk"
+                ],
+                ans: 2,
+                exp: "Perang Jamal terjadi pada 8 Desember 36 H / 656 M di Basrah, dinamakan Jamal karena Ummul Mukminin Aisyah RA menunggangi unta."
+            },
+            {
+                q: "Apa kebijakan strategis Khalifah Ali bin Abi Thalib RA terkait pusat pemerintahan setelah berakhirnya Perang Jamal?",
+                options: [
+                    "Memindahkan pusat pemerintahan dari Madinah ke Kufah",
+                    "Memindahkan pusat pemerintahan dari Madinah ke Damaskus",
+                    "Mempertahankan Madinah sebagai satu-satunya pusat pemerintahan",
+                    "Memindahkan ibu kota ke Baitul Maqdis"
+                ],
+                ans: 0,
+                exp: "Setelah Perang Jamal berakhir, pusat pemerintahan Islam dipindahkan dari Madinah ke Kufah."
+            },
+            {
+                q: "Perang Shiffin pada 26 Juli 37 H / 657 M di tepi Sungai Eufrat diakhiri dengan peristiwa perundingan damai yang dinamakan...",
+                options: [
+                    "Fathu Makkah",
+                    "Tahkim (Arbitrase)",
+                    "Piagam Madinah",
+                    "Sulhul Hudaibiyah"
+                ],
+                ans: 1,
+                exp: "Perang Shiffin tidak menghasilkan kemenangan mutlak bagi kedua pihak dan diakhiri dengan Arbitrase (Tahkim)."
+            },
+            {
+                q: "Dampak besar Perang Shiffin dan peristiwa Tahkim adalah terpecahnya umat Islam menjadi tiga golongan, yaitu...",
+                options: [
+                    "Muhajirin, Anshar, dan Tabi'in",
+                    "Quraish, Aus, dan Khazraj",
+                    "Bani Hasyim, Bani Umayyah, dan Bani Abbasiyah",
+                    "Suni, Syiah, dan Khawarij"
+                ],
+                ans: 3,
+                exp: "Pascaperistiwa Tahkim, muncul dualisme kepemimpinan (Kufah & Damaskus) serta umat Islam terpecah menjadi 3 golongan: Suni, Syiah, dan Khawarij."
+            }
+        ];
+
+        function renderQuiz() {
+            const list = document.getElementById('quiz-list');
+            const letters = ['A', 'B', 'C', 'D'];
+            list.innerHTML = quizQuestions.map((item, idx) => `
+                <div class="p-5 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-3">
+                    <div class="flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-2xl bg-purple-600 text-white font-display font-bold text-sm flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                        <h4 class="font-display font-bold text-slate-900 text-base sm:text-lg leading-snug">${item.q}</h4>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5 pl-0 sm:pl-11">
+                        ${item.options.map((opt, oIdx) => `
+                            <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-400 cursor-pointer transition-all">
+                                <input type="radio" name="q_${idx}" value="${oIdx}" class="w-4 h-4 text-purple-600">
+                                <span class="font-display font-bold text-purple-700 text-sm">${letters[oIdx]}.</span>
+                                <span class="text-sm text-slate-700 font-semibold">${opt}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                    <div id="qexp_${idx}" class="hidden ml-0 sm:ml-11 p-3.5 rounded-2xl text-xs font-semibold"></div>
+                </div>
+            `).join('');
+        }
+
+        function gradeQuiz() {
+            let unanswered = 0;
+            quizQuestions.forEach((_, idx) => {
+                if (!document.querySelector(`input[name="q_${idx}"]:checked`)) unanswered++;
+            });
+
+            if (unanswered > 0) {
+                playTone('error');
+                showToast(`Masih ada ${unanswered} soal belum dijawab, yuk lengkapi dulu!`, '📝');
+                return;
+            }
+
+            let score = 0;
+            quizQuestions.forEach((item, idx) => {
+                const val = parseInt(document.querySelector(`input[name="q_${idx}"]:checked`).value);
+                const exp = document.getElementById(`qexp_${idx}`);
+                exp.classList.remove('hidden');
+
+                if (val === item.ans) {
+                    score += 20;
+                    exp.className = 'ml-0 sm:ml-11 p-3.5 rounded-2xl text-xs font-semibold bg-emerald-100 text-emerald-900 border-2 border-emerald-300';
+                    exp.innerHTML = `✅ <strong>Benar!</strong> ${item.exp}`;
+                } else {
+                    exp.className = 'ml-0 sm:ml-11 p-3.5 rounded-2xl text-xs font-semibold bg-rose-100 text-rose-900 border-2 border-rose-300';
+                    exp.innerHTML = `❌ <strong>Kurang Tepat.</strong> Jawaban benar: <em>${item.options[item.ans]}</em>. ${item.exp}`;
+                }
+            });
+
+            playTone('success');
+            const nama = document.getElementById('quiz-nama').value.trim() || 'Santriwan / Santriwati';
+            const kelas = document.getElementById('quiz-kelas').value.trim() || 'Kelas 8';
+            document.getElementById('score-student').textContent = `${nama} — ${kelas}`;
+            document.getElementById('score-number').textContent = score;
+            document.getElementById('score-msg').textContent = score >= 80
+                ? 'Mumtaz! Pemahamanmu tentang sejarah Ali bin Abi Thalib RA sangat hebat!'
+                : 'Tetap semangat! Pelajari kembali pembahasan di atas agar semakin paham.';
+
+            const box = document.getElementById('quiz-score-box');
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast(`Kuis selesai! Nilaimu: ${score}`, '🏆');
+        }
+
+        function resetQuiz() {
+            playTone('click');
+            renderQuiz();
+            document.getElementById('quiz-score-box').classList.add('hidden');
+            showToast('Kuis berhasil diulang!', '🔄');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            initGame1();
+            initGame2();
+            initGame3();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
